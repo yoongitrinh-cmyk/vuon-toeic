@@ -11,7 +11,7 @@ Trang tự học TOEIC bằng tiếng Việt cho người bắt đầu từ con 
 
 Mở `index.html` bằng Chrome hoặc Edge. Phần luyện nói cần micro, và cần mở qua địa chỉ `https://`.
 
-Tiến độ học được lưu trong trình duyệt đang dùng. Xóa dữ liệu trình duyệt hoặc đổi máy thì tiến độ không đi theo.
+Tiến độ học được lưu trong trình duyệt đang dùng. Muốn mang sang trang khác hoặc máy khác, vào mục **Chuyển vườn**: lấy mã ở nơi cũ rồi dán vào nơi mới. Nên lấy mã trước khi xóa dữ liệu trình duyệt.
 
 ## Ghi chú khi sửa
 
