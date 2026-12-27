@@ -149,6 +149,7 @@ const UI = {
  mic:'<rect class="t" x="8.500" y="2.500" width="7" height="12" rx="3.500"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500v3M8.500 21.500h7"/>',
  vocab:'<rect class="t" x="3.500" y="6.500" width="12" height="14" rx="2.500"/><path d="M8 3.500h10a2.500 2.500 0 0 1 2.500 2.500v11M7 16l2.500-6 2.500 6M8 14h3"/>',
  grammar:'<path class="t" d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.500 6.500l4 4"/>',
+ write:'<path class="t" d="M18.500 8V5a2 2 0 0 0-2-2h-11a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2H11"/><path d="M7.500 8h7M7.500 12h4M13.500 20.500l.8-3.500L20 11.300l2.300 2.300-5.700 5.900z"/>',
  listen:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect class="t" x="3" y="13.500" width="5" height="7" rx="2"/><rect class="t" x="16" y="13.500" width="5" height="7" rx="2"/>',
  read:'<path class="t" d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500z"/><path d="M12 6.500V20"/>',
  test:'<circle class="t" cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9.500 2.500h5"/>',
