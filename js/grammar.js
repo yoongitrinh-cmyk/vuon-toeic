@@ -163,7 +163,7 @@ Trả lời ngắn: \`Yes, I do.\` hoặc \`No, she doesn't.\`
 ['We don\'t have ___ paper.','any|some|many','Câu phủ định dùng `any`.'],
 ['How ___ people work here?','many|much|any','`People` đếm được nên dùng `many`.'],
 ['We only have a ___ time.','little|few|many','`Time` không đếm được nên dùng `a little`.'],
-['Would you like ___ coffee?','some|any|many','Lời mời dùng `some`.']]},
+['Would you like ___ coffee?','some|much|many','Lời mời dùng `some`. `Many` chỉ đi với danh từ đếm được, còn `much` không dùng khi mời.']]},
 
 {id:'cont',stage:2,vi:'Thì hiện tại tiếp diễn',goal:'Tả việc đang diễn ra, chìa khóa của Part 1.',body:`
 Dùng khi việc **đang xảy ra ngay lúc này**, hoặc một **kế hoạch đã hẹn** trong tương lai gần.

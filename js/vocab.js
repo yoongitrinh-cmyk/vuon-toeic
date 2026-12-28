@@ -317,10 +317,14 @@ insurance|n|ɪnˈʃʊrəns|bảo hiểm|Do you have health insurance?|Bạn có 
 pharmacy|n|ˈfɑːrməsi|nhà thuốc|The pharmacy is next to the bank.|Nhà thuốc ở cạnh ngân hàng.
 recover|v|rɪˈkʌvər|hồi phục|She recovered quickly.|Cô ấy đã hồi phục nhanh.`}
 ];
-TOPICS.forEach(t => {
-  t.words = t.w.trim().split('\n').map((l, i) => {
-    const [en, pos, ipa, vi, ex, exVi, note] = l.split('|');
-    return {id: t.id + '.' + i, topic: t.id, en, pos, ipa, vi, ex, exVi, note};
+const addTopics = l => { // tách từng dòng thành từ; vocab2.js cũng dùng
+  l.forEach(t => {
+    t.words = t.w.trim().split('\n').map((l, i) => {
+      const [en, pos, ipa, vi, ex, exVi, note] = l.split('|');
+      return {id: t.id + '.' + i, topic: t.id, en, pos, ipa, vi, ex, exVi, note};
+    });
+    delete t.w;
   });
-  delete t.w;
-});
+  if (l !== TOPICS) TOPICS.push(...l);
+};
+addTopics(TOPICS);

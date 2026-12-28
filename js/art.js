@@ -139,7 +139,7 @@ const TI = {
  event:pt('M5 43 L16 15 L33 32Z','#FFD46B')+pt('M10 30 l12 8 -6 3 -8 -5Z','#F0708E')+ln('M24 16 q2 -8 8 -9 M31 22 q8 -4 12 0','#9CB9E0')+[[38,10,'#F0708E'],[27,5,'#8FC67E'],[43,31,'#B9A5EA'],[36,17,'#FFAE8A']].map(p=>el(p[0],p[1],2.8,2.8,p[2])).join(''),
  health:pt('M24 43 Q4 30 4 18 Q4 7 14 7 Q21 7 24 13 Q27 7 34 7 Q44 7 44 18 Q44 30 24 43Z','#F0708E')+rc(21,16,6,18,2,'#fff')+rc(15,22,18,6,2,'#fff')
 };
-const topicIcon = k => `<svg class="ti" viewBox="0 0 48 48" aria-hidden="true">${TI[k]}</svg>`;
+const topicIcon = k => `<svg class="ti" viewBox="0 0 48 48" aria-hidden="true">${TI[k] || TI[TOPICS.find(t => t.id === k)?.ic] || TI.work}</svg>`;
 
 // Biểu tượng giao diện, nét 2, khung 24. fill=var(--tint) là màu pastel bên trong
 const UI = {
