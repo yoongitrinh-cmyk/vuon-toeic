@@ -18,7 +18,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 .boot{padding:40px 5vw}
 
 /* khung */
-#side{position:fixed;inset:0 auto 0 0;width:238px;background:var(--pink);padding:18px 14px;overflow-y:auto;z-index:5}
+#side{position:fixed;inset:0 auto 0 0;width:238px;background:var(--pink);padding:18px 14px;overflow-y:auto;z-index:5;display:flex;flex-direction:column}#side>*{flex:none}
 #page{margin-left:238px}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:800 24px/1 var(--h);padding:0 6px 10px}
 .brand .face{width:46px;height:46px;display:block}
@@ -83,7 +83,7 @@ main{overflow-x:clip}
 .head>.gang{position:absolute;right:clamp(10px,3.5vw,48px);bottom:10px;height:calc(100% - 22px)}.head .g1{left:2px;top:6px;width:28px}.head .g2{left:62px;top:22px;width:22px}.head .g3{left:112px;top:2px;width:30px}.head .g4{right:-2px;top:28px;width:22px}
 .hm{display:inline-block;width:30px;vertical-align:-6px;margin-right:8px}.stk{position:absolute;right:12px;top:14px;width:32px}
 #pat{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.soon{position:absolute;right:12px;bottom:10px;width:66px}.soon .pet{display:block}
-.sidepals{position:absolute;left:0;right:0;bottom:14px;height:110px;display:grid;justify-items:center;align-items:end}.sidepals .pet{width:50px}.sidepals .gang{height:100%}.sidepals .g1{left:10px;top:12px;width:22px}.sidepals .g2{left:66px;top:0;width:26px}.sidepals .g3{right:4px;top:14px;width:22px}@media(max-height:770px){.sidepals{display:none}}
+.sidepals{position:relative;margin:auto -14px -4px;height:110px;overflow:clip;display:grid;justify-items:center;align-items:end}.sidepals .pet{width:50px}.sidepals .gang{height:100%}.sidepals .g1{left:10px;top:12px;width:22px}.sidepals .g2{left:66px;top:0;width:26px}.sidepals .g3{right:4px;top:14px;width:22px}@media(max-height:909px){.sidepals{display:none}}
 .crumb{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:-12px;text-decoration:none;font-weight:800}.crumb .ic{width:20px}
 .crumb:hover{text-decoration:underline}
 
@@ -229,3 +229,5 @@ label.fld{display:grid;gap:6px;font-weight:800;max-width:420px}.fld input,.fld s
 @media(max-width:640px){.c2{display:none}.exb{flex-wrap:wrap;gap:12px 14px;padding:16px}.exb .tx{flex:1 1 60%}.exb .btn{flex:1}.goal{flex-direction:column;text-align:center;gap:8px}.res{padding:24px 16px}.res .pets .pet{width:52px}.btn.huge{width:100%}.nums>span{width:100%}.weekrow .stone:nth-child(odd){translate:0 4px}.topics{grid-template-columns:1fr}.hero{padding:18px 16px 20px;min-height:0;display:flex}.hero>div{display:flex;flex-direction:column;width:100%}.hero h1{margin-bottom:236px;font-size:27px}.garden{height:380px;top:-44px;bottom:auto}.hero{background:#A9D8A5}
 .tiles,.trio{grid-template-columns:1fr}.tile{min-height:132px}.words li{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px 10px}.words .m{grid-column:2/-1;grid-row:2}.weekrow{grid-template-columns:repeat(6,1fr);gap:8px 6px}.weekrow>span{grid-column:1/-1;margin-bottom:-4px}.head>div:first-child{padding-right:62px}.head .gang .pet{width:50px}.head .gang .pet:nth-of-type(n+6){display:none}.head .g1,.head .g2{display:none}.head .g3{left:auto;right:12px;top:0;width:26px}.head .g4{right:26px;top:auto;bottom:62px;width:20px}.card .s2,.card .s3,.cardpal,.start .s3,.start .s4{display:none}.start .stk{width:30px}.exam a{grid-template-columns:1fr;gap:4px}.pbars div{grid-template-columns:1fr 50px}.pbars .bar{grid-column:1/-1;grid-row:2}.fb{align-items:flex-start;padding:14px}.fb .pet{width:50px}#streak{padding:0 12px 0 8px}#streak span{display:none}td,th{padding:9px 9px;font-size:15px}.opts.abc{grid-template-columns:1fr}.opts.abc.short{grid-template-columns:repeat(4,1fr)}.opts.abc.short.three{grid-template-columns:repeat(3,1fr)}.opts.short button{padding:10px 6px}}
 @media(max-width:640px){.row.tbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row.tbtn .btn{padding-left:8px;padding-right:8px;justify-content:center}}
+.exb .tx .old{display:block;margin-top:4px;font-weight:700}
+.wn{margin-top:8px;padding:8px 12px;background:var(--butter);border-radius:12px;font-size:15px;line-height:1.5;text-align:left}.words .m .wn{font-size:15px}.hidevi .wn{display:none}

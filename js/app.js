@@ -4,6 +4,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<b class="en" lang="en">$1</b>');
 const main = $('#main');
 const POS = {n:'danh từ', v:'động từ', adj:'tính từ', adv:'trạng từ', prep:'giới từ'};
+const posVi = p => p.split(', ').map(x => POS[x] || x).join(', '), noteVi = w => w.note ? `<p class="wn">${md(w.note)}</p>` : '';
 const WORDS = Object.fromEntries(TOPICS.flatMap(t => t.words.map(w => [w.id, w])));
 const byId = (arr, id) => arr.find(x => x.id === id);
 const seq = (n, f) => Array.from({length: n}, (_, i) => f(i));
@@ -24,8 +25,9 @@ function merge(a, b) { // giống nhau dù gộp theo chiều nào, nên hai má
   const o = blank(); o.e = a.e;
   for (const k of ['done','words','wrong','star','pref','say','wr']) for (const id of new Set([...Object.keys(a[k]), ...Object.keys(b[k])])) {
     const x = a[k][id], y = b[k][id];
+    if (k === 'wr' && x && y) { o.wr[id] = x.s !== y.s ? x.s > y.s ? x : y : x.t !== y.t ? x.t > y.t ? x : y : canon(x) > canon(y) ? x : y; continue; } // giữ trọn bản điểm cao nhất, để bài viết và điểm luôn đi đôi
     o[k][id] = !x ? y : !y ? x : x.t > y.t ? x : y.t > x.t ? y : canon(x) > canon(y) ? x : y;
-    if ((k === 'done' || k === 'say' || k === 'wr') && x && y) o[k][id] = {...o[k][id], s: Math.max(x.s, y.s)};
+    if ((k === 'done' || k === 'say') && x && y) o[k][id] = {...o[k][id], s: Math.max(x.s, y.s)};
   }
   for (const d of new Set([...Object.keys(a.days), ...Object.keys(b.days)])) o.days[d] = Math.max(a.days[d]||0, b.days[d]||0);
   return o;
@@ -95,6 +97,7 @@ const viaBrowser = (lines, rate, tk) => new Promise((ok, no) => {
 const viaClaude = (lines, rate) => tts.speak(lines.map(([who, text]) => ({text, voice: {W:'airy', M:'buttery'}[who] || 'glassy'})), {rate: Math.max(.7, rate), language: 'en'});
 async function say(lines, btn, slow, quiet) {
   if (typeof lines === 'string') lines = [['W', lines]];
+  lines = lines.map(([who, t]) => [who, t.replace(/(?<!\b(?:will|to|can) )\bresume\b/g, 'résumé')]); // viết có dấu để giọng đọc nói đúng danh từ, không đọc thành động từ "tiếp tục"
   const was = btn?.classList.contains('on'), tk = ++token;
   $$('.on[data-say],.on[data-qsay]').forEach(b => b.classList.remove('on'));
   try { synth?.cancel(); tts?.stop(); } catch {}
@@ -152,7 +155,9 @@ function wkLessons(k) { // bài học mới của tuần k
   const t = wkDays(k).flatMap(i => DAYS[i].tasks), of = p => [...new Set(t.filter(x => x.startsWith(p)).map(x => p === 'v-' ? x.split('-')[1] : x.slice(2)))];
   return {v: of('v-'), g: of('g-'), s: of('s-')};
 }
-const curWeek = () => { for (let k = 1; k <= WEEKS; k++) if (wkDone(k) && !S.done['week-'+k]) return k; return Math.floor(curDay()/5) + 1; };
+// đề nên làm: tuần vừa học xong gần nhất nếu chưa thi, còn không thì tuần đang học. Đề cũ bỏ qua thì chỉ nhắc, không chặn
+const curWeek = () => { const l = seq(WEEKS, i => i + 1).filter(wkDone).at(-1); return l && !S.done['week-'+l] ? l : Math.min(WEEKS, Math.floor(curDay()/5) + 1); };
+const oldWeeks = () => { const now = curWeek(); return seq(WEEKS, i => i + 1).filter(k => k !== now && wkDone(k) && !S.done['week-'+k]); };
 const allStars = () => seq(WEEKS, i => starsOf(S.done['week-'+(i+1)]?.s ?? 0)).reduce((a, b) => a + b, 0);
 function weekIds(k, r) {
   k = +k; const now = wkLessons(k), old = {v:[], g:[], s:[]};
@@ -223,8 +228,8 @@ V.home = () => {
 };
 function examBanner() {
   const k = curWeek(), d = S.done['week-'+k], ready = wkDone(k), left = wkDays(k).filter(i => !dayDone(i)).length, on = running('week-'+k);
-  const p = on ? `Bài đang làm dở, còn ${Math.ceil((on.end - Date.now())/6e4)} phút.` : d ? `Lần tốt nhất ${d.s}%. ${d.s < 80 ? 'Thi lại để lấy đủ 3 sao nhé.' : 'Đủ 3 sao rồi, giỏi quá!'}` : ready ? `Bạn học xong tuần ${k} rồi. Thi để gom sao thôi!` : `Còn ${left} ngày học nữa là xong tuần ${k}. Muốn thi thử trước cũng được.`;
-  return `<a class="exb ${ready && !d ? 'ready' : ''}" href="#exam-${k}"><span class="cupic">${icon('trophy')}</span><span class="tx"><b>Đề thi tuần ${k}</b><span>${p}</span></span>${mini3(starsOf(d?.s ?? 0))}<span class="btn">${on ? 'Làm tiếp' : d ? 'Thi lại' : 'Xem đề'}</span></a>`;
+  const p = on ? `Bài đang làm dở, còn ${Math.ceil((on.end - Date.now())/6e4)} phút.` : d ? `Lần tốt nhất ${d.s}%. ${d.s < 80 ? 'Thi lại để lấy đủ 3 sao nhé.' : 'Đủ 3 sao rồi, giỏi quá!'}` : ready ? `Bạn học xong tuần ${k} rồi. Thi để gom sao thôi!` : `Còn ${left} ngày học nữa là xong tuần ${k}. Muốn thi thử trước cũng được.`, old = oldWeeks();
+  return `<a class="exb ${ready && !d ? 'ready' : ''}" href="#exam-${k}"><span class="cupic">${icon('trophy')}</span><span class="tx"><b>Đề thi tuần ${k}</b><span>${p}</span>${old.length ? `<span class="old">Bạn còn đề tuần ${old.join(', ')} chưa làm, vào mục Thi và kiểm tra để làm bù.</span>` : ''}</span>${mini3(starsOf(d?.s ?? 0))}<span class="btn">${on ? 'Làm tiếp' : d ? 'Thi lại' : 'Xem đề'}</span></a>`;
 }
 /* bài nói đi theo lộ trình: học âm nào, chủ đề nào thì luyện nói phần đó */
 const SAYSETS = [...DAYS.flatMap((d, i) => d.tasks.map(t => [t[0] === 's' && t[1] === '-' ? 'n' + t : /^v-/.test(t) ? t.replace('v', 'n') : '', i])).filter(x => x[0]), ...[1,2,3,4,5].flatMap(p => seq(TALKS[p].sets, i => [`k${p}-${i+1}`, 60]))];
@@ -249,7 +254,7 @@ const cup = k => { const d = S.done['week-'+k]; return `<a class="cup ${d ? 'got
 V.roadmap = () => {
   const cur = curDay(); if (selDay === null) selDay = cur;
   const n = DAYS.filter((_, i) => dayDone(i)).length;
-  return head('sky','Lộ trình 60 ngày',`Mỗi ngày khoảng 25 phút, học 5 ngày một tuần thì mất 12 tuần. Bạn đã xong ${n} trên 60 ngày. Bấm vào viên đá để xem bài của ngày, bấm vào cúp để thi cuối tuần.`,'chick') + `<div class="wrap">${STAGES.map((s, si) => {
+  return head('sky','Lộ trình 60 ngày',`Bạn đã xong ${n} trên 60 ngày. Mỗi ngày phần chính khoảng 20 phút, làm cả bài nói và bài viết thì khoảng 40 phút, có ngày gần một tiếng. Học 5 ngày một tuần thì mất 12 tuần. Bấm vào viên đá để xem bài, bấm vào cúp để thi cuối tuần.`,'chick') + `<div class="wrap">${STAGES.map((s, si) => {
     const base = si * 15, open = selDay >= base && selDay < base + 15;
     return `<section class="stage ${s.c}"><div class="who"><h2>Chặng ${s.id}: ${s.vi}</h2><p>${s.d}</p>${flock('chang'+s.id, s.pals, 3, 3)}</div><div>${[0,1,2].map(w => `<div class="weekrow"><span>Tuần ${si*3+w+1}</span>${[0,1,2,3,4].map(k => { const i = base+w*5+k, dn = dayDone(i); return `<button class="stone ${i===cur&&!dn?'now':''}" data-day="${i}" aria-pressed="${i===selDay}" aria-label="Ngày ${i+1}${dn?', đã xong':''}">${dn ? `<svg viewBox="-14 -40 28 42">${flower(0,0,i)}</svg>` : i+1}</button>`; }).join('')}${cup(si*3+w+1)}</div>`).join('')}</div>
     ${open ? `<div class="plan"><h3>Ngày ${selDay+1}</h3><ul class="tasks">${DAYS[selDay].tasks.map(taskLi).join('')}</ul>${extras(selDay)}</div>` : ''}</section>`; }).join('')}</div>`;
@@ -264,7 +269,7 @@ V.vocab = () => { const d = due().length, k = Object.keys(S.words).length; retur
   <div class="empty"><div style="flex:1"><h3>${d ? `${d} từ đang chờ bạn ôn` : k ? 'Hôm nay không có từ nào đến hạn' : 'Từ bạn học sẽ được nhắc ôn ở đây'}</h3><p class="muted">Từ nào nhớ tốt sẽ lâu gặp lại hơn: 1 ngày, 3 ngày, 1 tuần, 2 tuần, rồi 1 tháng.</p></div>${d ? '<a class="btn" href="#review">Ôn ngay</a>' : k >= 6 ? '<a class="btn alt" href="#mix">Đố vui từ đã học</a>' : ''}</div>
   ${STAGES.map(s => `<section><h2>Chặng ${s.id}: ${s.vi}</h2><div class="topics ${s.c}">${TOPICS.filter(t => t.stage===s.id).map(t => `<a class="topic" href="#t-${t.id}">${topicIcon(t.id)}<span><b>${t.vi}</b><small>${learned(t)} trên 12 từ</small><span class="bar"><i style="width:${learned(t)/12*100}%"></i></span></span></a>`).join('')}</div></section>`).join('')}</div>`; };
 const starBtn = id => `<button class="starb" data-star="${id}" aria-pressed="${!!S.star[id]?.on}" aria-label="Lưu từ này vào sổ tay">${icon('star')}</button>`;
-const wordLi = (w, hit) => `<li${hit?' class="hit" id="hit"':''}>${sayBtn(w.en)}<div class="w"><b lang="en">${w.en}</b><span class="ipa">/${w.ipa}/</span> <small>${POS[w.pos]||w.pos}</small></div><div class="m"><b>${w.vi}</b><p><b class="en" lang="en" data-say="${esc(w.ex)}" role="button" tabindex="0" style="cursor:pointer">${esc(w.ex)}</b><span>${w.exVi}</span></p></div>${starBtn(w.id)}</li>`;
+const wordLi = (w, hit) => `<li${hit?' class="hit" id="hit"':''}>${sayBtn(w.en)}<div class="w"><b lang="en">${w.en}</b><span class="ipa">/${w.ipa}/</span> <small>${posVi(w.pos)}</small></div><div class="m"><b>${w.vi}</b><p><b class="en" lang="en" data-say="${esc(w.ex)}" role="button" tabindex="0" style="cursor:pointer">${esc(w.ex)}</b><span>${w.exVi}</span></p>${noteVi(w)}</div>${starBtn(w.id)}</li>`;
 let hitWord = null, hideVi = false;
 V.t = id => { const t = byId(TOPICS, id); if (!t) return V.vocab(); const s = STAGES[t.stage-1]; const h = head(s.c, t.vi, `${t.en}, 12 từ. Bấm vào câu mẫu để nghe cả câu.`, s.pet, ['vocab','Từ vựng']) + `<div class="wrap"><div class="row tbtn"><a class="btn" href="#v-${id}-1">${isDone(`v-${id}-1`)?'Học lại':'Học'} từ 1–6</a><a class="btn" href="#v-${id}-2">${isDone(`v-${id}-2`)?'Học lại':'Học'} từ 7–12</a><a class="btn alt" href="#n-${id}-1">${icon('mic')}Nói từ 1–6</a><a class="btn alt" href="#n-${id}-2">${icon('mic')}Nói từ 7–12</a><a class="btn alt" href="#x-${id}-1">${icon('write')}Viết từ 1–6</a><a class="btn alt" href="#x-${id}-2">${icon('write')}Viết từ 7–12</a><a class="btn alt" href="#d-${id}">Nghe chép câu</a><button class="btn alt" data-act="hidevi">${hideVi?'Hiện nghĩa':'Che nghĩa'}</button></div><ul class="words ${hideVi?'hidevi':''}">${t.words.map(w => wordLi(w, w.id===hitWord)).join('')}</ul></div>`; return h; };
 function blocks(body) {
@@ -287,12 +292,12 @@ V.b = id => { const l = byId(WLESSONS, id); return l ? lessonView(l,'b-','sky','
 V.s = id => { const l = byId(SOUNDS, id); return l ? lessonView(l,'s-','sky','chick',['sound','Phát âm']) : V.sound(); };
 const partCard = p => { const P = PARTS[p], n = nSets(p), d = Array.from({length:n}, (_, i) => isDone(`p${p}-${i+1}`)).filter(Boolean).length; return `<section class="panel ${p<5?'lilac':'peach'}"><div class="row" style="justify-content:space-between"><h2>Part ${p}: ${P.vi}</h2><span class="muted">${P.en}, đề thật có ${P.count} câu</span></div><p>${P.what}</p><div class="row">${Array.from({length:n}, (_, i) => `<a class="btn ${isDone(`p${p}-${i+1}`)?'alt':''}" href="#p${p}-${i+1}">${isDone(`p${p}-${i+1}`)?icon('check'):''}Bộ ${i+1}</a>`).join('')}<a class="crumb" style="margin:0" href="#part-${p}">Xem cách làm và bẫy hay gặp${icon('next')}</a></div></section>`; };
 V.listen = () => head('lilac','Luyện nghe','Mỗi bài nghe lại bao nhiêu lần cũng được. Làm xong sẽ có lời thoại và bản dịch.','cat') + `<div class="wrap">${[1,2,3,4].map(partCard).join('')}
-  <section class="panel sky"><h2>Nghe chép chính tả</h2><p>Nghe một câu rồi gõ lại. Đây là cách luyện tai nhanh nhất cho người mới, dùng chính câu mẫu của từng chủ đề từ vựng.</p><div class="row">${TOPICS.filter(t => learned(t) || t.stage===1).slice(0,12).map(t => `<a class="btn alt" href="#d-${t.id}">${isDone('d-'+t.id)?icon('check'):''}${t.vi}</a>`).join('')}</div></section></div>`;
+  <section class="panel sky"><h2>Nghe chép chính tả</h2><p>Nghe một câu rồi gõ lại. Đây là cách luyện tai nhanh nhất cho người mới, dùng chính câu mẫu của từng chủ đề từ vựng.</p><div class="row">${TOPICS.filter(t => learned(t) || t.stage===1).map(t => `<a class="btn alt" href="#d-${t.id}">${isDone('d-'+t.id)?icon('check'):''}${t.vi}</a>`).join('')}</div></section></div>`;
 V.read = () => head('peach','Luyện đọc','Bắt đầu từ Part 5, vì mỗi câu chỉ có một chỗ trống. Part 7 để sau khi đã quen từ vựng.','frog') + `<div class="wrap">${[5,6,7].map(partCard).join('')}</div>`;
 V.part = p => { const P = PARTS[p]; if (!P) return V.listen(); const l = P.skill==='listen'; return head(l?'lilac':'peach',`Part ${p}: ${P.vi}`,P.what,l?'cat':'frog',l?['listen','Luyện nghe']:['read','Luyện đọc']) + `<div class="wrap"><article class="lesson"><p>Trong đề thật, Part ${p} (${P.en}) có <b>${P.count} câu</b>, mỗi câu ${P.opts} lựa chọn.</p><h2>Cách làm</h2><ol>${P.how.map(h => `<li>${h}</li>`).join('')}</ol><div class="note">${petFace(pickPets(P.trap, 1)[0])}<p>${P.trap}</p></div></article>${partCard(p)}</div>`; };
 V.tests = () => { const now = curWeek(), sum = allStars(); return head('butter','Thi và kiểm tra','Mỗi đề có đủ bốn kỹ năng nghe, nói, đọc, viết. Đúng từ 80% là được đủ 3 sao.','penguin') + `<div class="wrap">
   <section><div class="row" style="justify-content:space-between"><h2>12 đề thi hằng tuần</h2><span class="purse">${starFace(true)}<b>${sum}</b> trên 36 sao</span></div>
-  <div class="exams">${seq(WEEKS, i => { const k = i+1, d = S.done['week-'+k], l = wkLessons(k), on = running('week-'+k); return `<a class="ticket ${STAGES[Math.floor(i/3)].c} ${k===now?'now':''}" href="#exam-${k}">${k===now ? '<em>Tuần này</em>' : ''}<b class="wk">Tuần ${k}</b><small>${l.v.map(t => byId(TOPICS,t).vi).join(', ')}</small>${mini3(starsOf(d?.s ?? 0))}<span class="best">${on ? 'Đang làm dở' : d ? `Tốt nhất ${d.s}%` : `${exNum(k)} câu, ${exMin(k)} phút`}</span></a>`; }).join('')}</div></section>
+  <div class="exams">${seq(WEEKS, i => { const k = i+1, d = S.done['week-'+k], l = wkLessons(k), on = running('week-'+k); return `<a class="ticket ${STAGES[Math.floor(i/3)].c} ${k===now?'now':''}" href="#exam-${k}">${k===now ? `<em>${wkDone(k) && !d ? 'Nên thi' : 'Tuần này'}</em>` : ''}<b class="wk">Tuần ${k}</b><small>${l.v.map(t => byId(TOPICS,t).vi).join(', ')}</small>${mini3(starsOf(d?.s ?? 0))}<span class="best">${on ? 'Đang làm dở' : d ? `Tốt nhất ${d.s}%` : `${exNum(k)} câu, ${exMin(k)} phút`}</span></a>`; }).join('')}</div></section>
   <section><h2>Kiểm tra theo chặng</h2><p class="muted" style="margin:6px 0 14px">Mỗi chặng ba tuần có một bài 26 câu, không tính giờ. Câu hỏi được trộn mới mỗi lần làm.</p><div class="cols">${STAGES.map(s => { const d = S.done['c-'+s.id]; return `<div class="${s.c}"><h2>Chặng ${s.id}</h2><p>10 câu từ vựng, 10 câu ngữ pháp, 4 câu nói và 2 câu viết.</p>${d ? `<p>${mini3(starsOf(d.s))} Tốt nhất <b>${d.s}%</b></p>` : ''}<p style="margin-top:14px"><a class="btn ${d?'alt':''}" href="#c-${s.id}">${d?'Làm lại':'Làm bài'}</a></p></div>`; }).join('')}</div></section>
   <section class="panel"><h2>Đề mini 4 kỹ năng</h2><p>42 câu trong 50 phút: đủ bảy Part nghe và đọc, thêm 5 câu nói và 5 câu viết, trong đó có một câu tả tranh và một email. Nên làm sau khi học hết 60 ngày.</p>${S.done['test-1'] ? `<p>${mini3(starsOf(S.done['test-1'].s))} Tốt nhất <b>${S.done['test-1'].s}%</b></p>` : ''}<p class="muted">Các đề ở đây ngắn và dễ hơn đề thật, nên kết quả chỉ để tham khảo, không quy đổi ra điểm TOEIC được.</p><a class="btn" href="#test-1">${running('test-1') ? 'Làm tiếp' : 'Vào làm đề'}</a></section></div>`; };
 V.exam = n => {
@@ -720,7 +725,7 @@ const muteBtn = () => `<button data-act="mute" aria-pressed="${FX.muted}" aria-l
 const topBar = (n, t, label) => { const w = n/t*100, w0 = barAt; barAt = w; return `<div class="ptop"><a href="#${homeOf(Z.key)}" aria-label="Thoát bài">${icon('x')}</a><span class="lane" style="--w:${w}%;--w0:${w0}%"><span class="bar"><i></i></span><span class="run">${petFace(friendsIn()[Z.seed % friendsIn().length])}</span></span><b id="clock">${label || `${Math.min(n+1,t)} / ${t}`}</b>${muteBtn()}</div>`; };
 function learnView() {
   const [, a, b] = Z.key.split('-'), T = byId(TOPICS, a), ws = T.words.slice((b-1)*6, b*6), i = Z.learn, w = ws[i];
-  return `<div class="play">${topBar(i, 6, `Từ ${i+1} / 6`)}<div class="card deal">${starBtn(w.id)}${topicIcon(T.id)}<h1 lang="en">${w.en}</h1><div class="row" style="justify-content:center">${sayBtn(w.en)}<span class="ipa" style="font-size:18px">/${w.ipa}/</span><span class="muted">${POS[w.pos]||w.pos}</span></div><p class="mean">${w.vi}</p><div class="ex row">${sayBtn(w.ex)}<p style="text-align:left"><b class="en" lang="en">${esc(w.ex)}</b><span>${w.exVi}</span></p></div></div>
+  return `<div class="play">${topBar(i, 6, `Từ ${i+1} / 6`)}<div class="card deal">${starBtn(w.id)}${topicIcon(T.id)}<h1 lang="en">${w.en}</h1><div class="row" style="justify-content:center">${sayBtn(w.en)}<span class="ipa" style="font-size:18px">/${w.ipa}/</span><span class="muted">${posVi(w.pos)}</span></div><p class="mean">${w.vi}</p><div class="ex row">${sayBtn(w.ex)}<p style="text-align:left"><b class="en" lang="en">${esc(w.ex)}</b><span>${w.exVi}</span></p></div>${noteVi(w)}</div>
   <div class="two"><button class="btn alt" data-act="lprev" ${i?'':'disabled'}>Từ trước</button><button class="btn" data-act="lnext">${i<5?'Từ tiếp theo':'Làm 6 câu đố'}</button></div><p class="muted" style="text-align:center">Nghe, đọc to theo hai lần rồi hãy bấm tiếp.</p></div>`;
 }
 const norm = s => s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean);
@@ -836,7 +841,7 @@ V.review = () => {
   if (RV.i >= RV.q.length) { const n = RV.ok; RV = null; busy = false; setTimeout(() => { FX.play('win'); FX.at($('.res .pets'), 30, 340, ['star','heart','petal']); }, 60); return `<div class="play"><div class="res mint pop"><div class="pets">${friendsIn().slice(-6).map(k => petSvg(k,{mood:'happy',up:true})).join('')}</div><h1>Ôn xong rồi!</h1><p>Bạn nhớ ngay ${n} từ. Từ chưa nhớ sẽ gặp lại vào ngày mai.</p><div class="row"><a class="btn" href="#home">Về vườn</a></div></div></div>`; }
   busy = true; const w = WORDS[RV.q[RV.i]];
   return `<div class="play"><div class="ptop"><a href="#vocab" aria-label="Thoát">${icon('x')}</a><span class="bar"><i style="width:${RV.i/RV.q.length*100}%"></i></span><b>${RV.i+1} / ${RV.q.length}</b></div>
-  <div class="card ${RV.flip?'turn':'deal'}">${starBtn(w.id)}${topicIcon(w.topic)}<h1 lang="en">${w.en}</h1><div class="row" style="justify-content:center">${sayBtn(w.en)}<span class="ipa" style="font-size:18px">/${w.ipa}/</span></div>${RV.flip ? `<p class="mean">${w.vi}</p><div class="ex row">${sayBtn(w.ex)}<p style="text-align:left"><b class="en" lang="en">${esc(w.ex)}</b><span>${w.exVi}</span></p></div>` : '<p class="muted">Bạn còn nhớ nghĩa không? Đoán xong hãy lật thẻ.</p>'}</div>
+  <div class="card ${RV.flip?'turn':'deal'}">${starBtn(w.id)}${topicIcon(w.topic)}<h1 lang="en">${w.en}</h1><div class="row" style="justify-content:center">${sayBtn(w.en)}<span class="ipa" style="font-size:18px">/${w.ipa}/</span></div>${RV.flip ? `<p class="mean">${w.vi}</p><div class="ex row">${sayBtn(w.ex)}<p style="text-align:left"><b class="en" lang="en">${esc(w.ex)}</b><span>${w.exVi}</span></p></div>${noteVi(w)}` : '<p class="muted">Bạn còn nhớ nghĩa không? Đoán xong hãy lật thẻ.</p>'}</div>
   ${RV.flip ? '<div class="two"><button class="btn alt" data-act="rno">Mình quên mất</button><button class="btn" data-act="ryes">Mình nhớ</button></div>' : '<button class="btn" data-act="flip">Lật thẻ</button>'}</div>`;
 };
 

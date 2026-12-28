@@ -17,12 +17,14 @@ Tiến độ học được lưu trong trình duyệt đang dùng. Muốn mang s
 ## Ghi chú khi sửa
 
 - HTML, CSS và JavaScript thuần, không cần cài đặt hay build.
-- Nội dung nằm trong `js/vocab.js`, `js/grammar.js`, `js/practice.js`, `js/exams.js`, `js/speak.js`, `js/write.js`. Phần chấm bài viết nằm trong `js/writer.js`.
+- Nội dung nằm trong `js/vocab.js`, `js/grammar.js`, `js/practice.js`, `js/exams.js`, `js/speak.js`, `js/write.js`. Phần chấm bài viết nằm trong `js/writer.js`, chỉ báo lỗi khi chắc chắn là sai. Từ điển chính tả `js/words.js` do máy tạo ra, đừng sửa tay.
 - Từ và câu hỏi được nhớ theo vị trí. Chỉ thêm ở cuối danh sách, đừng chèn giữa, xóa hay đổi thứ tự, để không làm lệch tiến độ đã lưu.
 - Trong câu hỏi, đáp án đúng luôn viết đầu tiên, trang tự xáo trộn.
 
 ## Nguồn
 
 Bảng phiên âm `js/phon.js` rút gọn từ CMU Pronouncing Dictionary, © Carnegie Mellon University, giấy phép BSD.
+
+Từ điển chính tả `js/words.js` chọn từ danh sách từ SCOWL, © Kevin Atkinson. Lời ghi bản quyền nằm ở đầu tệp.
 
 TOEIC là nhãn hiệu của ETS. Trang này là tài liệu tự học, không liên kết với ETS.

@@ -1,4 +1,4 @@
-// Từ vựng: mỗi dòng là  từ|loại từ|phiên âm (Mỹ)|nghĩa|câu ví dụ|dịch
+// Từ vựng: mỗi dòng là  từ|loại từ|phiên âm (Mỹ)|nghĩa|câu ví dụ|dịch|lưu ý (có thể bỏ)
 // stage = chặng trong lộ trình (1–4). Muốn thêm từ: thêm một dòng cùng định dạng ở CUỐI chủ đề.
 const TOPICS = [
 {id:'greet',stage:1,vi:'Chào hỏi và giới thiệu',en:'Greetings',w:`
@@ -8,14 +8,14 @@ meet|v|miːt|gặp, làm quen|Nice to meet you.|Rất vui được gặp bạn.
 thank|v|θæŋk|cảm ơn|Thank you for your help.|Cảm ơn bạn đã giúp đỡ.
 please|adv|pliːz|làm ơn, vui lòng|Please sit down.|Mời bạn ngồi.
 sorry|adj|ˈsɑːri|xin lỗi, lấy làm tiếc|I am sorry I am late.|Xin lỗi, tôi đến muộn.
-welcome|adj|ˈwelkəm|được chào đón|Welcome to our office.|Chào mừng đến văn phòng của chúng tôi.
+welcome|thán từ, adj|ˈwelkəm|chào mừng; được chào đón|Welcome to our office.|Chào mừng đến văn phòng của chúng tôi.
 friend|n|frend|bạn bè|She is my best friend.|Cô ấy là bạn thân nhất của tôi.
 from|prep|frʌm|từ, đến từ|I am from Vietnam.|Tôi đến từ Việt Nam.
 live|v|lɪv|sống|I live in Ho Chi Minh City.|Tôi sống ở Thành phố Hồ Chí Minh.
-speak|v|spiːk|nói (một ngôn ngữ)|I speak a little English.|Tôi nói được một chút tiếng Anh.
+speak|v|spiːk|nói, nói chuyện; phát biểu|I speak a little English.|Tôi nói được một chút tiếng Anh.|Nói một ngôn ngữ: \`speak English\`. Nói chuyện với ai: \`speak to the manager\`. Phát biểu: \`speak at a conference\`.
 goodbye|thán từ|ˌɡʊdˈbaɪ|tạm biệt|Goodbye, see you tomorrow.|Tạm biệt, hẹn gặp bạn ngày mai.`},
 {id:'time',stage:1,vi:'Thời gian và ngày tháng',en:'Time and dates',w:`
-today|adv|təˈdeɪ|hôm nay|Today is Monday.|Hôm nay là thứ Hai.
+today|adv, n|təˈdeɪ|hôm nay|Today is Monday.|Hôm nay là thứ Hai.
 tomorrow|adv|təˈmɑːroʊ|ngày mai|The store is closed tomorrow.|Cửa hàng đóng cửa vào ngày mai.
 yesterday|adv|ˈjestərdeɪ|hôm qua|I was at home yesterday.|Hôm qua tôi ở nhà.
 morning|n|ˈmɔːrnɪŋ|buổi sáng|I drink coffee in the morning.|Tôi uống cà phê vào buổi sáng.
@@ -25,8 +25,8 @@ week|n|wiːk|tuần|There are seven days in a week.|Một tuần có bảy ngày
 month|n|mʌnθ|tháng|I pay the rent every month.|Tôi trả tiền nhà mỗi tháng.
 year|n|jɪr|năm|She started work last year.|Cô ấy bắt đầu đi làm năm ngoái.
 hour|n|ˈaʊər|giờ (60 phút)|The trip takes one hour.|Chuyến đi mất một giờ.
-early|adv|ˈɜːrli|sớm|He gets up early every day.|Anh ấy dậy sớm mỗi ngày.
-late|adj|leɪt|muộn, trễ|The bus is late today.|Hôm nay xe buýt đến trễ.`},
+early|adv, adj|ˈɜːrli|sớm|He gets up early every day.|Anh ấy dậy sớm mỗi ngày.|Trạng từ và tính từ viết giống nhau: \`get up early\` (dậy sớm), \`an early flight\` (chuyến bay sớm).
+late|adj, adv|leɪt|muộn, trễ|The bus is late today.|Hôm nay xe buýt đến trễ.|Trạng từ cũng là \`late\`: \`She came late\`. Từ \`lately\` có nghĩa khác, là dạo gần đây.`},
 {id:'people',stage:1,vi:'Gia đình và con người',en:'Family and people',w:`
 family|n|ˈfæməli|gia đình|I have a small family.|Tôi có một gia đình nhỏ.
 parent|n|ˈperənt|bố hoặc mẹ|My parents live in Hue.|Bố mẹ tôi sống ở Huế.
@@ -110,7 +110,7 @@ reservation|n|ˌrezərˈveɪʃən|việc đặt chỗ trước|I have a reservat
 street|n|striːt|con đường, phố|The bank is on this street.|Ngân hàng nằm trên phố này.
 corner|n|ˈkɔːrnər|góc|Turn right at the corner.|Rẽ phải ở góc đường.
 left|adv|left|bên trái|Turn left after the school.|Rẽ trái sau trường học.
-right|adv|raɪt|bên phải; đúng|The exit is on the right.|Lối ra ở bên phải.
+right|n, adv, adj|raɪt|bên phải; đúng|The exit is on the right.|Lối ra ở bên phải.
 station|n|ˈsteɪʃən|nhà ga, trạm|The station is five minutes away.|Nhà ga cách đây năm phút.
 building|n|ˈbɪldɪŋ|tòa nhà|Our office is in this building.|Văn phòng của chúng tôi ở trong tòa nhà này.
 bridge|n|brɪdʒ|cây cầu|The bridge is closed for repairs.|Cây cầu đóng để sửa chữa.
@@ -215,12 +215,12 @@ stay|v|steɪ|ở lại, lưu trú|They stayed for a week.|Họ đã ở lại m�
 apply|v|əˈplaɪ|nộp đơn, ứng tuyển|She applied for the job.|Cô ấy đã nộp đơn xin việc đó.
 application|n|ˌæplɪˈkeɪʃən|đơn xin, đơn ứng tuyển|Send your application by Monday.|Hãy gửi đơn trước thứ Hai.
 interview|n|ˈɪntərvjuː|buổi phỏng vấn|The interview took thirty minutes.|Buổi phỏng vấn kéo dài ba mươi phút.
-resume|n|ˈrezəmeɪ|sơ yếu lý lịch|Please attach your resume.|Vui lòng đính kèm sơ yếu lý lịch.
+resume|n|ˈrezəmeɪ|sơ yếu lý lịch|Please attach your resume.|Vui lòng đính kèm sơ yếu lý lịch.|Danh từ này còn viết là \`résumé\`. Động từ \`resume\` viết giống nhưng đọc khác, /rɪˈzuːm/, nghĩa là tiếp tục lại: \`The meeting will resume at two.\` (Cuộc họp sẽ tiếp tục lúc hai giờ).
 position|n|pəˈzɪʃən|vị trí công việc|The position is still open.|Vị trí này vẫn đang tuyển.
 experience|n|ɪkˈspɪriəns|kinh nghiệm|He has five years of experience.|Anh ấy có năm năm kinh nghiệm.
 hire|v|ˈhaɪər|thuê, tuyển|We hired two new drivers.|Chúng tôi đã tuyển hai tài xế mới.
 salary|n|ˈsæləri|tiền lương|The salary is paid monthly.|Lương được trả hằng tháng.
-training|n|ˈtreɪnɪŋ|việc đào tạo|New staff need training.|Nhân viên mới cần được đào tạo.
+training|n|ˈtreɪnɪŋ|việc đào tạo|New staff need training.|Nhân viên mới cần được đào tạo.|\`Staff\` ở đây nói về từng người nên dùng \`need\`. Khi coi là một tập thể, tiếng Anh Mỹ dùng số ít: \`The staff was helpful\`.
 skill|n|skɪl|kỹ năng|Computer skills are important.|Kỹ năng máy tính rất quan trọng.
 department|n|dɪˈpɑːrtmənt|phòng ban|She works in the sales department.|Cô ấy làm ở phòng kinh doanh.
 promote|v|prəˈmoʊt|thăng chức; quảng bá|He was promoted last month.|Anh ấy được thăng chức tháng trước.`},
@@ -319,8 +319,8 @@ recover|v|rɪˈkʌvər|hồi phục|She recovered quickly.|Cô ấy đã hồi p
 ];
 TOPICS.forEach(t => {
   t.words = t.w.trim().split('\n').map((l, i) => {
-    const [en, pos, ipa, vi, ex, exVi] = l.split('|');
-    return {id: t.id + '.' + i, topic: t.id, en, pos, ipa, vi, ex, exVi};
+    const [en, pos, ipa, vi, ex, exVi, note] = l.split('|');
+    return {id: t.id + '.' + i, topic: t.id, en, pos, ipa, vi, ex, exVi, note};
   });
   delete t.w;
 });

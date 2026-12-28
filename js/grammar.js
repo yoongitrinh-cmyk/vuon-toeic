@@ -51,10 +51,11 @@ Một số danh từ không thêm -s và luôn coi là số ít: \`water\`, \`mo
 {id:'article',stage:1,vi:'Mạo từ a, an, the',goal:'Hiểu khác nhau giữa "một cái bất kỳ" và "cái đó".',body:`
 Mạo từ là từ nhỏ đứng trước danh từ. Tiếng Việt không có loại từ này nên người Việt rất hay quên.
 # A và an: "một", nói đến lần đầu
-\`a\` đứng trước **âm** phụ âm, \`an\` đứng trước **âm** nguyên âm (a, e, i, o, u).
+\`a\` đứng trước từ **mở đầu bằng âm phụ âm**, \`an\` đứng trước từ **mở đầu bằng âm nguyên âm**.
+Đa số từ có chữ cái đầu là a, e, i, o, u thì cũng mở đầu bằng âm nguyên âm: \`an email\`, \`an office\`. Nhưng có từ không như vậy, nên quyết định là ở **âm đọc ra**, không phải chữ cái.
 > I have a question. | Tôi có một câu hỏi.
 > She is an engineer. | Cô ấy là kỹ sư.
-! Hãy nghe âm, đừng nhìn chữ: \`an hour\` (h câm), \`a university\` (đọc là "yu").
+! Chữ cái đầu là phụ âm mà vẫn dùng \`an\`: \`an hour\` (chữ h câm). Chữ cái đầu là nguyên âm mà vẫn dùng \`a\`: \`a university\` (chữ u đọc là "yu").
 # The: cái mà cả hai đã biết
 > I bought a bag. The bag is blue. | Tôi mua một cái túi. Cái túi đó màu xanh.
 > Please open the door. | Làm ơn mở cửa (cái cửa trong phòng này).
@@ -179,7 +180,8 @@ Dùng khi việc **đang xảy ra ngay lúc này**, hoặc một **kế hoạch 
 > She works in Hanoi. | Cô ấy làm việc ở Hà Nội (thường xuyên).
 > She is working from home today. | Hôm nay cô ấy đang làm ở nhà (tạm thời).
 Dấu hiệu: \`now\`, \`right now\`, \`at the moment\`, \`currently\`.
-! Các động từ chỉ trạng thái như \`know\`, \`like\`, \`want\`, \`need\` thường không dùng -ing: \`I need help\`, không phải \`I am needing help\`.`,q:[
+! Các động từ chỉ trạng thái như \`know\`, \`like\`, \`want\`, \`need\` thường không dùng -ing: \`I need help\`, không phải \`I am needing help\`.
+! \`Have\` có hai trường hợp. Nghĩa là **có, sở hữu** thì không thêm -ing: \`I have a car\`. Nghĩa là **ăn, uống, tổ chức** thì thêm -ing được: \`They are having dinner\`, \`We are having a meeting\`.`,q:[
 ['The woman ___ on the phone right now.','is talking|talks|talk','`Right now` báo hiệu việc đang diễn ra.'],
 ['They ___ the street.','are crossing|is crossing|crossing','`They` đi với `are`, và phải có to be trước -ing.'],
 ['I ___ some help.','need|am needing|needing','`Need` là động từ trạng thái, không dùng -ing.'],
@@ -510,7 +512,8 @@ Chủ ngữ thật là \`list\` (số ít), không phải \`customers\`.
 = V-ing | số ít | Learning English takes time.
 = a number of (nhiều) | số nhiều | A number of people are waiting.
 = the number of (số lượng) | số ít | The number of guests is growing.
-! \`news\` có chữ s nhưng là số ít: \`The news is good\`. \`People\` không có s nhưng là số nhiều: \`People are\`.`,q:[
+! \`news\` có chữ s nhưng là số ít: \`The news is good\`. \`People\` không có s nhưng là số nhiều: \`People are\`.
+! \`Staff\` (toàn thể nhân viên) dùng được cả hai cách. Tiếng Anh Mỹ thường dùng số ít: \`The staff is friendly\`. Tiếng Anh Anh thường dùng số nhiều: \`The staff are friendly\`. Khi nói về từng người trong nhóm thì cũng dùng số nhiều: \`New staff need training\`.`,q:[
 ['The price of these tickets ___ too high.','is|are|be','Chủ ngữ thật là `price`, số ít.'],
 ['Each of the rooms ___ a desk.','has|have|having','`Each` đi với động từ số ít.'],
 ['One of our drivers ___ sick today.','is|are|were','`One of` đi với động từ số ít.'],
@@ -633,21 +636,22 @@ Tiếng Việt không bật âm cuối, còn tiếng Anh thì **bắt buộc**. 
 {id:'s-ed',stage:1,vi:'Đuôi -s, -es và -ed',goal:'Đọc và nghe đúng đuôi từ.',body:`
 # Đuôi -s, -es có ba cách đọc
 = Đọc là | Khi từ kết thúc bằng | Ví dụ
-= /s/ | âm không rung: p, t, k, f | books, stops, asks
-= /ɪz/ | s, z, sh, ch, j | boxes, watches, changes
+= /s/ | âm không rung: p, t, k, f, th (/θ/) | books, stops, months
+= /ɪz/ | s, x, z, sh, ch, j | boxes, watches, changes
 = /z/ | các âm còn lại | opens, calls, days
 > books | những quyển sách
 > watches | xem; những chiếc đồng hồ
 > opens | mở
 # Đuôi -ed có ba cách đọc
 = Đọc là | Khi từ kết thúc bằng | Ví dụ
-= /t/ | âm không rung: p, k, f, s, sh, ch | worked, finished
+= /t/ | âm không rung: p, k, f, s, x, sh, ch, th (/θ/) | worked, finished, fixed
 = /ɪd/ | t, d | wanted, needed
 = /d/ | các âm còn lại | called, opened
 > worked | đã làm việc
 > wanted | đã muốn
 > called | đã gọi
-! Chỉ \`-ted\` và \`-ded\` mới đọc thành một tiếng riêng. \`worked\` chỉ có **một** tiếng, không phải "guốc-kịt".`,q:[
+! Chỉ \`-ted\` và \`-ded\` mới đọc thành một tiếng riêng. \`worked\` chỉ có **một** tiếng, không phải "guốc-kịt".
+! Xét theo **âm** cuối, không theo chữ viết. \`fixed\` có x đọc là /ks/, \`laughed\` có gh đọc là /f/, nên đuôi đều là /t/. Còn \`used\` có s đọc là /z/ nên đuôi là /d/.`,q:[
 ['boxes','boxes|box','Có thêm tiếng /ɪz/.'],['wanted','wanted|want','Có thêm tiếng /ɪd/.'],['works','works|work','Có âm /s/ nhẹ ở cuối.'],['called','called|call','Có âm /d/ nhẹ ở cuối.'],['watches','watches|watch','Có thêm tiếng /ɪz/.'],['needed','needed|need','Có thêm tiếng /ɪd/.']]},
 {id:'stress',stage:1,vi:'Trọng âm và nối âm',goal:'Nghe được tiếng Anh nói liền.',body:`
 # Trọng âm
@@ -659,13 +663,14 @@ Từ có hai tiếng trở lên luôn có một tiếng **đọc to và cao hơn
 Mẹo: từ có đuôi \`-tion\`, \`-sion\`, \`-ic\` thì trọng âm nằm ngay trước đuôi đó.
 # Nối âm
 Phụ âm cuối nối sang nguyên âm đầu của từ sau.
-> Turn it on. | Bật nó lên. (nghe như "tơ-nít-ton")
+> Turn it on. | Bật nó lên. (nghe như "tơ-ni-ton")
 > Check in at the desk. | Làm thủ tục ở quầy.
 > Can I have it? | Cho tôi cái đó được không?
+Chỉ có **một** âm /t/ và nó chuyển hẳn sang tiếng sau. Giọng Mỹ còn đọc /t/ giữa hai nguyên âm rất nhẹ, gần như đ: "tơ-ni-đon".
 # Từ yếu
 \`a, the, to, of, for, and, can\` được đọc lướt rất nhanh. Khi nghe, hãy bám vào **từ được nhấn**, đó là từ mang nghĩa.
 ! Không nghe được mọi từ là chuyện bình thường. Bắt được từ chính là đủ để chọn đáp án.`,q:[
-['desert','desert (sa mạc: DE-sert)|dessert (món ngọt: des-SERT)','Trọng âm rơi vào tiếng đầu.'],['thirteen','thirteen (13)|thirty (30)','`Thirteen` có -teen dài ở cuối.'],['fifty','fifty (50)|fifteen (15)','`Fifty` nhấn tiếng đầu, đuôi ngắn.'],['check it out','check it out|check out|check in','Ba từ nối liền thành "che-ki-tao".'],['forty','forty (40)|fourteen (14)','`Forty` nhấn tiếng đầu.'],['an hour','an hour|our|a flower','Âm /n/ nối sang `hour`.']]}
+['desert','desert (sa mạc: DE-sert)|dessert (món ngọt: des-SERT)','Trọng âm rơi vào tiếng đầu.'],['thirteen','thirteen (13)|thirty (30)','`Thirteen` có -teen dài ở cuối.'],['fifty','fifty (50)|fifteen (15)','`Fifty` nhấn tiếng đầu, đuôi ngắn.'],['check it out','check it out|check out|check in','Ba từ nối liền thành "che-ki-tao", giọng Mỹ gần như "che-ki-đao".'],['forty','forty (40)|fourteen (14)','`Forty` nhấn tiếng đầu.'],['an hour','an hour|our|a flower','Âm /n/ nối sang `hour`.']]}
 ];
 
 // Bảng âm (giọng Mỹ): [ký hiệu, từ mẫu, mô tả ngắn]

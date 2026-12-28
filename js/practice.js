@@ -118,7 +118,7 @@ const P5 = [
 ['The ___ of the new bridge took two years.','construction|construct|constructive|constructed','Sau `the`, trước `of` cần danh từ.','Việc xây cây cầu mới mất hai năm.'],
 ['Customers ___ order online will get a discount.','who|which|whose|where','Chỉ người, làm chủ ngữ của `order`.','Khách đặt hàng trên mạng sẽ được giảm giá.'],
 ['Please send your application ___ May 31.','by|until|in|at','Hạn chót dùng `by`.','Vui lòng gửi đơn muộn nhất ngày 31 tháng Năm.'],
-['The staff was very ___ and answered all my questions.','helpful|help|helpfully|helped','Sau `was very` cần tính từ.','Nhân viên rất nhiệt tình và trả lời mọi câu hỏi của tôi.'],
+['The staff was very ___ and answered all my questions.','helpful|help|helpfully|helped','Sau `was very` cần tính từ. `Staff` đi với `was` theo tiếng Anh Mỹ, còn tiếng Anh Anh hay dùng `were`.','Nhân viên rất nhiệt tình và trả lời mọi câu hỏi của tôi.'],
 ['I look forward to ___ you next week.','seeing|see|saw|seen','`Look forward to` đi với V-ing.','Tôi mong gặp bạn tuần tới.'],
 ['One of the computers ___ not working today.','is|are|were|be','`One of` + số nhiều đi với động từ số ít.','Một trong các máy tính hôm nay không hoạt động.'],
 ['The restaurant is ___ located near the station.','conveniently|convenient|convenience|conveniences','Bổ nghĩa cho `located` cần trạng từ.','Nhà hàng nằm ở vị trí thuận tiện gần nhà ga.'],

@@ -19,8 +19,10 @@ const EAR = (() => {
   const ROUGH = [['tion','Sxn'],['sion','Zxn'],['igh','Y'],['ch','C'],['sh','S'],['th','T'],['ph','f'],['ck','k'],['ng','N'],['ee','i'],['ea','i'],['oo','u'],['ou','W'],['ow','o'],['ai','E'],['ay','E'],['oa','o'],['er','X'],['qu','kw'],['a','A'],['b','b'],['c','k'],['d','d'],['e','e'],['f','f'],['g','g'],['h','h'],['i','I'],['j','J'],['k','k'],['l','l'],['m','m'],['n','n'],['o','a'],['p','p'],['q','k'],['r','r'],['s','s'],['t','t'],['u','V'],['v','v'],['w','w'],['x','ks'],['y','i'],['z','z']];
   const rough = w => { let o = '', i = 0; w = w.replace(/([^aeiou])e$/, '$1').replace(/([a-z])\1/g, '$1'); while (i < w.length) { const r = ROUGH.find(([k]) => w.startsWith(k, i)); if (r) { o += r[1]; i += r[0].length; } else i++; } return o; };
   const plural = b => b + (/[szSZCJ]$/.test(b) ? 'Iz' : /[pktfT]$/.test(b) ? 's' : 'z');
+  // âm đúng của các từ viết tắt (theo CMU), để máy khỏi đoán: won't là /woʊnt/, khác hẳn want /wɑːnt/
+  const CONTR = {"won't":'wont',"don't":'dont',"can't":'kAnt',"doesn't":'dVzxnt',"didn't":'dIdxnt',"isn't":'Izxnt',"aren't":'arnt',"wasn't":'wazxnt',"weren't":'wRnt',"couldn't":'kUdxnt',"shouldn't":'SUdxnt',"wouldn't":'wUdxnt',"haven't":'hAvxnt',"hasn't":'hAzxnt',"hadn't":'hAdxnt',"mustn't":'mVsxnt',"needn't":'nidxnt',"i'd":'Yd',"you'd":'jud',"he'd":'hid',"she'd":'Sid',"we'd":'wid',"they'd":'DEd',"it'd":'Itxd'};
   function phon(w) { // âm của một từ viết thường
-    const d = D(); if (d.has(w)) return d.get(w);
+    if (CONTR[w]) return CONTR[w]; const d = D(); if (d.has(w)) return d.get(w);
     const m = w.match(/^(.+?)('s|s'|s)$/); if (m && d.has(m[1])) return plural(d.get(m[1]));
     return rough(w.replace(/[^a-z]/g, ''));
   }
@@ -70,10 +72,19 @@ const EAR = (() => {
 
   /* ---------- chấm bài đọc theo mẫu ---------- */
   const weight = w => FREE.has(w.w) ? 0 : FUNC.has(w.w) ? .5 : 1;
+  // I won't và I will not là một ý, máy nghe ghi kiểu nào cũng được. Đổi chữ máy nghe về đúng kiểu viết của câu mẫu rồi mới so,
+  // để lời nhắc vẫn nói về từ đang hiện trên màn hình
+  const SAME = [["won't",'will not'],["can't",'cannot','can not'],["let's",'let us'],...['do','does','did','is','are','was','were','could','should','would','have','has','had','must','need'].map(v => [v + "n't", v + ' not']),...['i','you','he','she','we','they'].map(p => [p + "'d", p + ' would', p + ' had'])].map(g => g.map(x => [x, new RegExp('\\b' + x + '\\b', 'gi')]));
+  const open = t => String(t).replace(/[’‘`]/g, "'").replace(/[A-Za-z]+'[a-z]+/gi, w => LONG[w.toLowerCase()] || w);
+  function fit(target, heard) { const t = open(target); let h = open(heard); for (const g of SAME) { const on = g.filter(([x, re]) => t.search(re) >= 0); if (on.length === 1) for (const x of g) if (x !== on[0]) h = h.replace(x[1], on[0][0]); } return h; }
+  const NOT = /\b(not|cannot|never|[a-z]+n't)\b/i;
   function readOne(target, heard, conf, rank) {
-    const T = words(target), {R, extra} = align(T, words(heard)), W = T.length === 1 ? [1] : R.map(weight), tot = W.reduce((x, y) => x + y, 0) || 1;
+    const T = words(target), {R, extra} = align(T, words(fit(target, heard))), W = T.length === 1 ? [1] : R.map(weight), tot = W.reduce((x, y) => x + y, 0) || 1;
     let s = R.reduce((x, w, i) => x + w.s * W[i], 0) / tot - Math.min(15, extra.length * 3) - [0,12,18,24,30][Math.min(rank, 4)];
     if (conf > 0) s *= .85 + .15 * Math.min(1, conf / .9); // máy nghe càng chắc chắn, điểm càng trọn
+    // mất chữ "không" là câu mang nghĩa ngược lại, nên chưa thể tính là đạt dù các âm khác đều đúng
+    const no = String(target).replace(/[’‘`]/g, "'").match(NOT); if (no && !NOT.test(open(heard))) { s = Math.min(s, 70); R.lost = no[0]; }
+    const plus = !no && T.length <= 20 && open(heard).match(NOT); if (plus) { s = Math.min(s, 70); R.plus = plus[0]; } // máy nghe thêm chữ "không" cũng là ngược nghĩa. Bài đọc dài thì bỏ qua, vì máy có thể nghe nhầm một từ
     return {s: Math.max(0, Math.min(100, Math.round(s))), R, h: heard, c: conf, k: rank};
   }
   const read = (target, alts) => alts.slice(0, 5).map((a, i) => readOne(target, a.t, a.c || 0, i)).reduce((x, y) => y.s > x.s ? y : x);
@@ -84,6 +95,8 @@ const EAR = (() => {
   const S_ = c => `/${ipa(c)}/`;
   function tips(R) { // tối đa ba lời khuyên, ưu tiên từ sai nặng nhất
     const bad = R.filter(w => !w.exact && !FREE.has(w.w) && (R.length === 1 || weight(w) === 1)).sort((x, y) => x.s - y.s), out = [];
+    if (R.plus) out.push(`Máy nghe thành \`${R.plus}\`, nên câu thành nghĩa ngược lại. Bấm loa nghe mẫu rồi đọc lại thật rõ nhé.`);
+    if (R.lost) out.push(`Máy chưa nghe ra \`${R.lost}\`, nên câu thành nghĩa ngược lại. Đọc rõ từ này, nhất là âm /t/ ở cuối.`);
     for (const w of bad) {
       const n = w.ph.length, got = w.ph.filter(x => x[1] && sim(x[0], x[1]) >= .9).length, last = w.ph[n-1], name = `\`${w.d || w.w}\``;
       if (!w.as || got / n < .4 && n > 1) { out.push(w.as ? `Từ ${name} nghe thành \`${w.as}\`. Bấm loa nghe lại rồi đọc thật chậm theo.` : `Chưa nghe thấy từ ${name}. Đọc rõ và đừng lướt qua từ này nhé.`); continue; }
