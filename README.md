@@ -2,8 +2,8 @@
 
 Trang tự học TOEIC bằng tiếng Việt, đi từ con số 0 và hướng tới 600–800.
 
-- Lộ trình 150 ngày: 60 ngày nền tảng, rồi 90 ngày tăng tốc
-- 1.212 từ vựng trong 101 chủ đề, chia ba tầng: cơ bản, công sở, trung và cao
+- Lộ trình 160 ngày: 60 ngày nền tảng, rồi 100 ngày tăng tốc
+- 1.512 từ vựng trong 126 chủ đề, chia ba tầng: cơ bản, công sở, trung và cao
 - 43 bài ngữ pháp, 10 bài phát âm
 - Ba đề đầy đủ 200 câu, 45 phút nghe và 75 phút đọc, băng nghe tự chạy một lần
 - Luyện từng Part từ 1 đến 7, giải thích sau mỗi câu, nói rõ vì sao lựa chọn của bạn chưa đúng
@@ -21,7 +21,7 @@ Tiến độ học được lưu trong trình duyệt đang dùng, nên xóa d�
 ## Ghi chú khi sửa
 
 - HTML, CSS và JavaScript thuần, không cần cài đặt hay build.
-- Từ vựng nằm trong `js/vocab.js`, `js/vocab2.js`. Ngữ pháp trong `js/grammar.js`, `js/grammar2.js`. Câu luyện trong `js/practice.js`, `js/exams.js`. Ba đề đầy đủ trong `js/full1.js` đến `js/full3.js`. Lý do từng đáp án sai trong `js/why.js`.
+- Từ vựng nằm trong `js/vocab.js`, `js/vocab2.js`, `js/vocab3.js`. Ngữ pháp trong `js/grammar.js`, `js/grammar2.js`. Câu luyện trong `js/practice.js`, `js/exams.js`. Ba đề đầy đủ trong `js/full1.js` đến `js/full3.js`. Lý do từng đáp án sai trong `js/why.js`.
 - Giọng đọc thu sẵn nằm trong `am/`, mục lục là `js/audio.js` do máy tạo ra. Sửa một câu tiếng Anh thì phải tạo lại giọng cho câu đó, nếu không trang dùng tạm giọng của trình duyệt.
 - Từ điển chính tả `js/words.js` do máy tạo ra, đừng sửa tay.
 - Từ và câu hỏi được nhớ theo vị trí. Chỉ thêm ở cuối danh sách, đừng chèn giữa, xóa hay đổi thứ tự, để không làm lệch tiến độ đã lưu.

@@ -15183,4 +15183,13 @@ compiled kxmpYld
 diminished dImInISt
 emphasized emfxsYzd
 tourism tUrIzxm
+coworker kowRkX
+photocopy fotokapi
+copier kapiX
+questionnaire kwesCxner
+recipient rxsIpixnt
+submission sxbmISxn
+availability xvElxbIlxti
+developer dIvelxpX
+affordable xfOrdxbxl
 `;
