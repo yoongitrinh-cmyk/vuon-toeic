@@ -1,4 +1,5 @@
-// Ngữ pháp nâng cao (chặng 5–7), cùng định dạng với grammar.js. Câu đầu trong ba lựa chọn luôn là đáp án đúng.
+// Ngữ pháp nâng cao (chặng 5–7) và các bài thêm sau khi đối chiếu chuẩn đầu ra của Kansas State, Florida Atlantic, Hawaii at Hilo (cuối tệp).
+// Cùng định dạng với grammar.js. Câu đầu trong ba lựa chọn luôn là đáp án đúng.
 GRAMMAR.push(
 {id:'passive2',stage:5,vi:'Bị động nâng cao',goal:'Bị động với can, must, should và các cụm cố định của TOEIC.',body:`
 Bài "Câu bị động" đã có công thức theo từng thì. Bài này thêm những dạng hay làm người học chọn sai.
@@ -399,4 +400,274 @@ Chủ ngữ thật là danh từ đứng **trước** các cụm này.
 ['Customers who ___ early will get a free gift.','arrive|arrives|arriving','`Who` thay cho `customers`, số nhiều.'],
 ['Most of the furniture ___ made of wood.','is|are|were','`Furniture` không đếm được nên dùng số ít.'],
 ['Fifty dollars ___ too much for this shirt.','is|are|were','Số tiền được xem là một khối, dùng số ít.']]}
+);
+
+/* ---------- thêm sau khi đối chiếu giáo trình đại học Mỹ ---------- */
+GRAMMAR.push(
+{id:'objpro',stage:2,vi:'Me, him, her, us, them: đại từ sau động từ',goal:'Phân biệt he, him, his. Dạng này rất hay gặp ở Part 5.',body:`
+Tiếng Việt nói "tôi biết anh ấy" và "anh ấy biết tôi", chữ không đổi. Tiếng Anh thì từ đứng **trước** động từ và từ đứng **sau** động từ là hai dạng khác nhau.
+= Trước động từ | Sau động từ, sau giới từ
+= I | me
+= you | you
+= he | him
+= she | her
+= it | it
+= we | us
+= they | them
+~ chủ ngữ + động từ + me / him / her / us / them
+> I know him. | Tôi biết anh ấy.
+> She called me yesterday. | Hôm qua cô ấy gọi cho tôi.
+> Please help us. | Xin giúp chúng tôi.
+# Sau giới từ cũng vậy
+Giới từ là các từ như \`to, for, with, from, about\`.
+> This letter is for her. | Lá thư này gửi cho cô ấy.
+> Can you go with them? | Bạn đi cùng họ được không?
+# Mine, yours, hers: "cái của tôi, của bạn, của cô ấy"
+Dùng khi **không** có danh từ theo sau.
+= Có danh từ | Không có danh từ
+= my desk | mine
+= your desk | yours
+= his desk | his
+= her desk | hers
+= our desk | ours
+= their desk | theirs
+> This seat is mine. | Chỗ này là của tôi.
+# Nhìn vị trí chỗ trống
+= Chỗ trống ở đâu? | Chọn | Ví dụ
+= trước động từ | he | He signed the form.
+= sau động từ, sau giới từ | him | We met him.
+= trước danh từ | his | his office
+! \`her\` có hai việc: \`I met her\` (gặp cô ấy) và \`her desk\` (bàn của cô ấy). Hãy nhìn phía sau có danh từ hay không.`,q:[
+['Mr. Lee called ___ this morning.','us|we|our','Sau động từ `called` dùng dạng tân ngữ `us`.'],
+['___ work in the sales department.','They|Them|Their','Trước động từ `work` cần chủ ngữ `they`.'],
+['I sent the report to ___.','them|they|their','Sau giới từ `to` dùng `them`.'],
+['This is my desk, and that one is ___.','hers|her|she','Không có danh từ theo sau nên dùng `hers`, nghĩa là "cái của cô ấy".'],
+['The director invited ___ to the meeting.','him|he|his','Sau động từ `invited` dùng `him`.'],
+['Please give ___ your phone number.','me|I|my','`Give` + người nhận: dùng dạng tân ngữ `me`.']]},
+
+{id:'pastcont',stage:3,vi:'Quá khứ tiếp diễn và used to',goal:'Kể việc đang làm dở thì có chuyện khác xen vào.',body:`
+Dùng khi việc **đang diễn ra** ở một lúc trong quá khứ.
+~ was / were + động từ thêm -ing
+> I was working at nine last night. | Chín giờ tối qua tôi đang làm việc.
+> They were waiting in the lobby. | Lúc đó họ đang chờ ở sảnh.
+# Việc đang dở và việc xen vào
+~ while + was / were + -ing (việc đang dở)
+~ when + quá khứ đơn (việc xen vào)
+> While I was driving, the phone rang. | Tôi đang lái xe thì điện thoại reo.
+> She was writing an email when the lights went out. | Cô ấy đang viết email thì mất điện.
+# So với quá khứ đơn
+> I read the report last night. | Tối qua tôi đọc báo cáo (đã đọc xong).
+> I was reading the report at ten. | Lúc mười giờ tôi đang đọc báo cáo (còn dở).
+# Used to: trước đây hay làm, giờ không còn
+~ used to + động từ nguyên mẫu
+> I used to work in a hotel. | Trước đây tôi làm ở khách sạn.
+> This building used to be a bank. | Tòa nhà này trước đây là ngân hàng.
+Phủ định và câu hỏi: \`I didn't use to drive\`, \`Did you use to live here?\`
+! Đừng nhầm \`I used to work late\` (trước đây tôi hay làm trễ) với \`I am used to working late\` (tôi quen làm trễ rồi).`,q:[
+['She ___ a report when I called her.','was writing|writes|is writing','Việc đang làm dở lúc tôi gọi, dùng `was` + -ing.'],
+['While we ___ lunch, the client arrived.','were having|have|are having','Sau `while` là việc đang dở trong quá khứ. `We` đi với `were`.'],
+['The computer ___ while I was typing.','stopped|stops|stopping','Việc ngắn xen vào dùng quá khứ đơn.'],
+['They ___ dinner at seven last night.','were eating|are eating|eat','Có mốc giờ trong quá khứ và việc đang diễn ra lúc đó.'],
+['He ___ to live in Seoul, but now he lives in Busan.','used|uses|using','`Used to` + động từ: trước đây có, giờ không còn.'],
+['This shop used to ___ on Sundays.','open|opened|opening','Sau `used to` là động từ nguyên mẫu.']]},
+
+{id:'timecl',stage:4,vi:'When, before, after, until: nói về thời gian',goal:'Nối hai việc xảy ra trước, sau hoặc cùng lúc.',body:`
+Phần câu bắt đầu bằng các từ này cho biết việc chính xảy ra **khi nào**. Nó có chủ ngữ và động từ riêng.
+= Từ | Nghĩa
+= when | khi
+= while | trong khi
+= before, after | trước khi, sau khi
+= until | cho đến khi
+= as soon as | ngay khi
+= since | từ khi
+> Turn off the lights before you leave. | Tắt đèn trước khi bạn về.
+> We waited until the rain stopped. | Chúng tôi chờ đến khi mưa tạnh.
+> I have worked here since I moved to Boston. | Tôi làm ở đây từ khi chuyển đến Boston.
+# Nói về tương lai: sau when, before, after dùng hiện tại
+~ when / before / after / until / as soon as + hiện tại đơn, will + động từ
+> I will call you when the package arrives. | Khi gói hàng đến, tôi sẽ gọi cho bạn.
+> As soon as he finishes, we will leave. | Anh ấy vừa xong là chúng ta đi ngay.
+# Until và by the time
+\`until\`: việc chính **kéo dài đến** lúc đó. \`by the time\`: đến lúc đó thì việc chính **đã xong rồi**.
+> The store will be closed by the time we arrive. | Lúc chúng ta đến thì cửa hàng đã đóng cửa rồi.
+# Dấu phẩy
+Phần thời gian đứng đầu câu thì có dấu phẩy ở giữa. Đứng sau thì không cần.
+! \`when he comes\`, không phải \`when he will come\`. Nhưng khi \`when\` dùng để **hỏi** thì vẫn có will: \`When will he come?\`, \`Do you know when he will come?\``,q:[
+['I will email you when I ___ the tickets.','get|will get|got','Nói về tương lai nhưng sau `when` dùng hiện tại đơn.'],
+['Please wait here ___ the doctor calls your name.','until|during|by','Chờ kéo dài đến lúc được gọi. `During` và `by` không đi với cả câu.'],
+['___ the meeting ends, we will have lunch.','After|During|Despite','Phía sau là cả câu nên cần từ nối `after`.'],
+['Check the address before you ___ the package.','send|will send|sending','Sau `before` + chủ ngữ dùng hiện tại đơn, không dùng `will`.'],
+['We can start as soon as everyone ___ here.','is|will be|being','Sau `as soon as` dùng hiện tại đơn. `Everyone` là số ít.'],
+['She has lived in Hanoi ___ she was a child.','since|until|during','`Since` + mốc bắt đầu, đi với hiện tại hoàn thành.']]},
+
+{id:'reported',stage:6,vi:'She said that...: kể lại lời người khác',goal:'Hiểu said, told, announced trong email, tin tức và Part 7.',body:`
+Khi kể lại, lời của người khác thành một phần của câu. Chữ \`that\` có thể bỏ.
+> The manager said that the office would be closed. | Quản lý nói rằng văn phòng sẽ đóng cửa.
+# Động từ thường lùi về quá khứ một bậc
+= Lời nói gốc | Kể lại
+= I am busy. | She said she was busy.
+= We need help. | They said they needed help.
+= I will call you. | He said he would call me.
+= I can come. | She said she could come.
+= I have finished. | He said he had finished.
+Điều gì **vẫn còn đúng** thì giữ hiện tại cũng được: \`He said the store opens at nine\`.
+# Say và tell
+~ say + (that) + câu
+~ tell + người nghe + (that) + câu
+> Ms. Park told us that the flight was delayed. | Cô Park báo với chúng tôi là chuyến bay bị hoãn.
+# Kể lại lời nhờ, lời dặn
+~ ask / tell + người + (not) to + động từ
+> He asked me to sign the form. | Ông ấy nhờ tôi ký mẫu đơn.
+> They told us not to use the elevator. | Họ dặn chúng tôi không dùng thang máy.
+# Kể lại câu hỏi có, không: dùng if hoặc whether
+> She asked if the room was ready. | Cô ấy hỏi phòng đã sẵn sàng chưa.
+# Các động từ khác đi với that
+\`announce\` (thông báo), \`explain\` (giải thích), \`confirm\` (xác nhận), \`mention\` (nhắc đến).
+> The company announced that it would hire fifty people. | Công ty thông báo sẽ tuyển năm mươi người.
+! \`told\` phải có người nghe: \`told us that\`, không phải \`told that\`. Còn \`said\` thì không: \`said that\`, không phải \`said us\`.
+! Riêng \`suggest, recommend, request that\` thì động từ phía sau giữ nguyên mẫu. Xem bài "Suggest that he go".`,q:[
+['Ms. Kim ___ us that the order was late.','told|said|spoke','Có người nghe `us` ngay phía sau nên dùng `told`.'],
+['He said that he ___ call me back.','would|is|has','`Will` trong lời gốc đổi thành `would`. Sau `would` là động từ nguyên mẫu.'],
+['The clerk asked me ___ a form.','to fill out|fill out|filling out','`Ask` + người + `to` + động từ.'],
+['She said she ___ the email the day before.','had sent|has sent|sends','Việc gửi xảy ra trước lúc nói nên dùng `had` + V3.'],
+['They told visitors ___ touch the paintings.',"not to|don't|no",'Kể lại lời dặn đừng làm: `not to` + động từ.'],
+['He asked ___ the bank was open.','if|that|does','Kể lại câu hỏi có, không thì dùng `if` hoặc `whether`.']]},
+
+{id:'pastmodal',stage:7,vi:'Should have, must have và wish',goal:'Nói điều đáng lẽ nên làm, điều chắc đã xảy ra và điều tiếc nuối.',body:`
+# Khuyết thiếu + have + V3: nói về chuyện đã qua
+= Mẫu | Nghĩa
+= should have + V3 | đáng lẽ nên, nhưng đã không làm
+= must have + V3 | chắc là đã
+= may have, might have + V3 | có lẽ đã
+= could have + V3 | đã có thể, nhưng không làm; hoặc: có lẽ đã
+> I should have called earlier. | Đáng lẽ tôi nên gọi sớm hơn.
+> She must have left already. | Chắc là cô ấy đã về rồi.
+> They may have missed the train. | Có lẽ họ đã lỡ tàu.
+> You shouldn't have paid twice. | Đáng lẽ bạn không nên trả tiền hai lần (nhưng lỡ trả rồi).
+# Đã phải làm: had to
+> We had to cancel the tour. | Chúng tôi đã phải hủy chuyến tham quan.
+\`We must have canceled the tour\` lại nghĩa khác: "chắc là chúng tôi đã hủy chuyến tham quan".
+# Was supposed to: đáng lẽ, theo kế hoạch
+> The train was supposed to arrive at six. | Đáng lẽ tàu phải đến lúc sáu giờ.
+# Wish: ước điều khác với sự thật
+~ wish + quá khứ đơn (ước cho bây giờ)
+~ wish + had + V3 (tiếc chuyện đã qua)
+> I wish I had a bigger desk. | Ước gì tôi có cái bàn rộng hơn.
+> I wish we had booked earlier. | Giá mà chúng tôi đã đặt chỗ sớm hơn.
+! Khi nói nhanh, \`should have\` nghe giống "should of". Khi viết luôn là \`should have\`.`,q:[
+['I should have ___ an umbrella today.','brought|bring|bringing','Sau `should have` là V3: bring, brought, brought.'],
+['The lights are off. They must have ___ home.','gone|go|went','Sau `must have` là V3 của `go`: `gone`.'],
+['Last night our flight was canceled, so we ___ stay at a hotel.','had to|must|has to','`Last night` là quá khứ nên "phải" là `had to`.'],
+['I wish I ___ more time today.','had|have|will have','Ước cho hiện tại: sau `wish` dùng quá khứ đơn.'],
+['The package was supposed ___ yesterday.','to arrive|arriving|arrive','`Be supposed to` + động từ nguyên mẫu.'],
+['I missed the call. I ___ have checked my phone.','should|do|am','Tiếc việc đã không làm: `should have` + V3.']]},
+
+{id:'parallel',stage:7,vi:'Cấu trúc song song và so that',goal:'Các phần nối bằng and, or, but phải cùng dạng.',body:`
+# Nối với nhau thì phải cùng loại
+Các phần nối bằng \`and, or, but\` cần **cùng một dạng**: cùng danh từ, cùng tính từ, cùng -ing hoặc cùng to + V.
+= Chưa đúng | Đúng
+= hiring and to train | hiring and training
+= clean and quietly | clean and quiet
+> She is responsible for hiring and training new staff. | Cô ấy phụ trách tuyển và đào tạo nhân viên mới.
+> The room was clean and quiet. | Căn phòng sạch và yên tĩnh.
+# Với các cặp từ
+~ both A and B
+~ either A or B, neither A nor B
+~ not only A but also B
+A và B cũng phải cùng dạng.
+> The tour is not only cheap but also interesting. | Chuyến tham quan không chỉ rẻ mà còn thú vị.
+> You can either call us or send an email. | Bạn có thể gọi điện hoặc gửi email cho chúng tôi.
+# Với so sánh
+> Taking the train is faster than driving. | Đi tàu nhanh hơn lái xe.
+# Nói mục đích: để làm gì
+= Phía sau là | Dùng
+= cả câu | so that + chủ ngữ + can, will, could...
+= động từ | to, in order to + động từ nguyên mẫu
+= cụm danh từ | for
+> Please speak slowly so that everyone can understand. | Xin nói chậm để mọi người đều hiểu.
+> We left early in order to avoid traffic. | Chúng tôi đi sớm để tránh kẹt xe.
+! \`Both\` đi với \`and\`, \`either\` đi với \`or\`, \`neither\` đi với \`nor\`. Thấy một từ trong cặp là tìm ngay từ còn lại.`,q:[
+['The new manager is friendly and ___.','helpful|helpfully|help','`Friendly` là tính từ nên phần sau `and` cũng là tính từ.'],
+['The job involves answering calls and ___ visitors.','greeting|greet|greeted','`Answering` có -ing nên phần sau `and` cũng có -ing.'],
+['You can pay ___ by card or in cash.','either|both|neither','Cặp `either ... or`.'],
+['The hotel is not only cheap ___ also comfortable.','but|and|or','Cặp `not only ... but also`.'],
+['We saved the file ___ we could use it later.','so that|in order to|because of','Phía sau là cả câu nên dùng `so that`.'],
+['We moved the chairs ___ make more space.','in order to|so that|for','Phía sau là động từ nguyên mẫu nên dùng `in order to`.']]}
+);
+SOUNDS.push(
+{id:'tone',stage:2,vi:'Ngữ điệu: lên giọng, xuống giọng',goal:'Nghe ra câu hỏi, câu kể và từ quan trọng trong câu.',body:`
+Tiếng Việt dùng dấu để đổi nghĩa **từng chữ**. Tiếng Anh dùng giọng lên, xuống cho **cả câu**.
+# Xuống giọng ở cuối
+Câu kể, và câu hỏi bắt đầu bằng \`what, when, where, who, why, how\`.
+> The meeting is at ten. | Cuộc họp lúc mười giờ. (xuống ở TEN)
+> Where is the bank? | Ngân hàng ở đâu? (xuống ở BANK)
+# Lên giọng ở cuối
+Câu hỏi trả lời bằng có hoặc không.
+> Is the bank open? | Ngân hàng có mở cửa không? (lên ở OPEN)
+> Do you need help? | Bạn cần giúp không? (lên ở HELP)
+# Nhấn từ mang nghĩa
+Danh từ, động từ chính, tính từ được đọc rõ và dài hơn. Các từ nhỏ như \`a, the, to, of\` đọc lướt.
+> I need a new laptop. | Tôi cần một máy tính xách tay mới. (nhấn NEED, NEW, LAPTOP)
+# Ngắt theo cụm
+Đọc liền một cụm có nghĩa rồi nghỉ nhẹ, đừng đọc rời từng chữ.
+> When you arrive, please call me. | Khi đến nơi, xin gọi cho tôi. (nghỉ sau ARRIVE)
+# Cùng một chữ, đổi trọng âm là đổi loại từ
+= Danh từ: nhấn tiếng đầu | Động từ: nhấn tiếng sau
+= a REcord (hồ sơ) | to reCORD (ghi lại)
+= a PREsent (món quà) | to preSENT (trình bày)
+= an INcrease (sự tăng) | to inCREASE (tăng)
+> Please keep a record of your hours. | Vui lòng ghi lại giờ làm của bạn. (REcord, danh từ)
+> We record every phone call. | Chúng tôi ghi âm mọi cuộc gọi. (reCORD, động từ)
+! Đây là cách lên xuống thường gặp. Người bản xứ có lúc đổi giọng để tỏ ý ngạc nhiên hay lịch sự, nên hãy nghe cả từ hỏi, đừng chỉ dựa vào giọng. Giọng máy ở các bài khác trên trang cũng có lúc xuống giọng ở câu hỏi có, không.`,q:[
+['Is the store open?','lên giọng ở cuối|xuống giọng ở cuối','Câu hỏi có, không thường lên giọng ở cuối.','Nghe cuối câu: giọng lên hay xuống?'],
+['The store opens at nine.','xuống giọng ở cuối|lên giọng ở cuối','Câu kể xuống giọng ở cuối.','Nghe cuối câu: giọng lên hay xuống?'],
+['Where is the station?','xuống giọng ở cuối|lên giọng ở cuối','Câu hỏi với `where` thường xuống giọng ở cuối.','Nghe cuối câu: giọng lên hay xuống?'],
+['Are you ready?','lên giọng ở cuối|xuống giọng ở cuối','Trả lời được bằng có hoặc không nên thường lên giọng.','Nghe cuối câu: giọng lên hay xuống?'],
+['They will present the new plan.','preSENT, động từ: trình bày|PREsent, danh từ: món quà','Sau `will` là động từ nên nhấn tiếng sau.','Nghe xem từ present nhấn tiếng nào'],
+['I bought a present for my mother.','PREsent, danh từ: món quà|preSENT, động từ: trình bày','Sau `a` là danh từ nên nhấn tiếng đầu.','Nghe xem từ present nhấn tiếng nào']]},
+
+{id:'weak',stage:3,vi:'Từ đọc nhẹ, nói dính và chữ câm',goal:'Nghe kịp khi người bản xứ nói nhanh.',body:`
+# /ə/, âm gặp nhiều nhất
+Tiếng **không** có trọng âm thường đọc thành /ə/, ngắn và nhẹ như "ơ".
+> about | khoảng; về: ơ-BAO-t
+> support | hỗ trợ: sơ-PO-t
+> problem | vấn đề: PRO-blơm
+# Từ nhỏ đọc nhẹ trong câu
+= Từ | Khi đọc rõ | Khi ở trong câu
+= to | /tuː/ | /tə/
+= for | /fɔːr/ | /fər/
+= can | /kæn/ | /kən/
+= and | /ænd/ | /ən/
+= of | /ʌv/ | /əv/
+> A cup of tea, please. | Cho tôi một tách trà.
+> I am waiting for the bus. | Tôi đang chờ xe buýt.
+# Can và can't
+\`Can\` ở giữa câu ngắn và nhẹ. \`Can't\` đọc rõ và dài hơn, dù âm /t/ cuối gần như không nghe thấy. Giọng Mỹ đọc /kænt/, giọng Anh và Úc đọc /kɑːnt/.
+> I can help you. | Tôi giúp bạn được.
+> I can't help you. | Tôi không giúp bạn được.
+# Nói nhanh thì dính
+= Viết | Nghe giống như
+= going to | gonna
+= want to | wanna
+= did you | "đi-giu"
+= next door | "nex door", mất âm /t/
+Biết để **nghe**. Khi viết, bạn luôn viết đủ chữ.
+# Chữ câm: viết mà không đọc
+= Chữ câm | Ví dụ
+= k trước n | know, knife
+= b sau m | climb, thumb
+= g trước n | sign, design
+= l | walk, talk, half
+= t | listen, castle
+= h | hour, honest
+= w | write, answer
+= p | receipt
+> Please sign the receipt. | Vui lòng ký vào biên nhận.
+! Nghe Part 2 mà chưa chắc là \`can\` hay \`can't\`, hãy bám vào các từ khác trong câu, vì ngay cả người bản xứ cũng có lúc phải hỏi lại.`,q:[
+['I can help you.',"can: giúp được|can't: không giúp được",'`Can` đọc nhẹ thành /kən/, trọng âm rơi vào `help`.','Nghe xem là can hay can\'t'],
+["I can't come today.","can't: không đến được|can: đến được","`Can't` đọc rõ âm /æ/.",'Nghe xem là can hay can\'t'],
+['receipt','chữ p câm|chữ c câm|chữ t câm','`Receipt` đọc là /rɪˈsiːt/, không có âm /p/.','Nghe xem chữ nào không được đọc'],
+['listen','chữ t câm|chữ s câm|chữ n câm','`Listen` đọc là /ˈlɪsən/, không có âm /t/.','Nghe xem chữ nào không được đọc'],
+['climb','chữ b câm|chữ c câm|chữ m câm','`Climb` đọc là /klaɪm/, không có âm /b/.','Nghe xem chữ nào không được đọc'],
+['answer','chữ w câm|chữ s câm|chữ n câm','`Answer` đọc là /ˈænsər/, không có âm /w/.','Nghe xem chữ nào không được đọc']]}
 );

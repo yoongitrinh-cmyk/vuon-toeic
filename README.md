@@ -4,7 +4,7 @@ Trang tự học TOEIC bằng tiếng Việt, đi từ con số 0 và hướng t
 
 - Lộ trình 150 ngày: 60 ngày nền tảng, rồi 90 ngày tăng tốc
 - 1.212 từ vựng trong 101 chủ đề, chia ba tầng: cơ bản, công sở, trung và cao
-- 37 bài ngữ pháp, 8 bài phát âm
+- 43 bài ngữ pháp, 10 bài phát âm
 - Ba đề đầy đủ 200 câu, 45 phút nghe và 75 phút đọc, băng nghe tự chạy một lần
 - Luyện từng Part từ 1 đến 7, giải thích sau mỗi câu, nói rõ vì sao lựa chọn của bạn chưa đúng
 - Giọng đọc Mỹ, Anh, Úc, Canada, có thể bật thêm tiếng ồn nền

@@ -1,7 +1,27 @@
 // Nội dung phần Luyện nói. Câu sai và bài làm dở được lưu theo VỊ TRÍ, nên chỉ thêm mới ở CUỐI mỗi mảng, đừng chèn, xóa hay đổi thứ tự.
 
-// Bài luyện âm có chấm điểm, đi theo 8 bài phát âm. Mỗi dòng: từ hoặc câu|nghĩa|phiên âm (bỏ trống thì trang tự lấy từ từ điển)
+// Bài luyện âm có chấm điểm, đi theo các bài phát âm. Mỗi dòng: từ hoặc câu|nghĩa|phiên âm (bỏ trống thì trang tự lấy từ từ điển)
 const DRILLS = Object.fromEntries(Object.entries({
+tone:`Is the bank open?|Ngân hàng có mở cửa không? (lên giọng)
+Where is the bank?|Ngân hàng ở đâu? (xuống giọng)
+Do you need help?|Bạn cần giúp không? (lên giọng)
+When does it start?|Khi nào bắt đầu? (xuống giọng)
+Are you ready?|Bạn sẵn sàng chưa? (lên giọng)
+The meeting is at ten.|Cuộc họp lúc mười giờ. (xuống giọng)
+Can you hear me?|Bạn nghe tôi nói không? (lên giọng)
+How much is it?|Cái này bao nhiêu tiền? (xuống giọng)
+I need a new laptop.|Tôi cần một máy tính xách tay mới. (nhấn NEW, LAPTOP)
+When you arrive, please call me.|Khi đến nơi, xin gọi cho tôi. (nghỉ sau arrive)`,
+weak:`about|khoảng; về|əˈbaʊt
+support|hỗ trợ|səˈpɔːrt
+climb|leo, trèo|klaɪm
+listen|nghe|ˈlɪsən
+receipt|biên nhận|rɪˈsiːt
+answer|câu trả lời|ˈænsər
+A cup of tea, please.|Cho tôi một tách trà. (of đọc nhẹ)
+I can help you.|Tôi giúp bạn được. (can đọc nhẹ)
+I can't come today.|Hôm nay tôi không đến được. (can't đọc rõ)
+Please sign the receipt.|Vui lòng ký vào biên nhận. (g và p câm)`,
 alphabet:`TV|ti vi|ˌtiːˈviː
 ID card|thẻ căn cước, thẻ nhân viên|ˌaɪˈdiː kɑːrd
 ATM|máy rút tiền|ˌeɪ tiː ˈem
